@@ -1,0 +1,26 @@
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+from databases import Database
+from .config import settings
+import pandas as pd
+import os
+
+MYSQL_USER = os.getenv("MYSQL_USER","root")
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD","ARSHAD392")
+MYSQL_HOST = os.getenv("MYSQL_HOST","localhost")
+MYSQL_PORT = os.getenv("MYSQL_PORT", "3306")
+MYSQL_DATABASE = os.getenv("MYSQL_DATABASE","gst_service")
+
+
+SQLALCHEMY_DATABASE_URL = (
+    f"mysql+pymysql://{MYSQL_USER}:{MYSQL_PASSWORD}@{MYSQL_HOST}:{MYSQL_PORT}/{MYSQL_DATABASE}"
+)
+
+engine = create_engine(SQLALCHEMY_DATABASE_URL)
+
+excel_file = "gst-service\app\aireline_settings.csv"  # Example file name
+df = pd.read_excel(excel_file)
+
+# Store the data in the 'employees' table
+df.to_sql('employees', con=engine, if_exists='replace', index=False)
