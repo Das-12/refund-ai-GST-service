@@ -8,6 +8,11 @@ class Settings(BaseSettings):
     DB_NAME: str = "airline_service"
     DB_PORT: int = 3306
 
+    KAFKA_BROKER_URL: str = '159.89.199.213:9092'
+    KAFKA_TOPIC: str = 'gst_logging'
+    KAFKA_USERNAME: str = 'arshad'
+    KAFKA_PASSWORD: str = 'KldkhhmS392'
+
     class Config:
         env_file = ".env"
 
