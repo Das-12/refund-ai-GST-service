@@ -14,4 +14,4 @@ class AirlineTaxes(Base):
     reissue_tax_code=Column(String(255))
     refund_tax_code=Column(String(255))
     non_refundable_taxes=Column(String(255))
-    markets=Column(String(255))
+    market=Column(String(255))
