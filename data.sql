@@ -1,3 +1,18 @@
+CREATE TABLE airline_taxes (
+  id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  mac VARCHAR(50) DEFAULT NULL,
+  raf FLOAT DEFAULT NULL,
+  gst_economy FLOAT DEFAULT NULL,
+  gst_premium_economy FLOAT DEFAULT NULL,
+  gst_business FLOAT DEFAULT NULL,
+  gst_first FLOAT DEFAULT NULL,
+  reissue_tax_code VARCHAR(250) DEFAULT NULL,
+  refund_tax_code VARCHAR(250) DEFAULT NULL,
+  non_refundable_taxes VARCHAR(250) DEFAULT NULL,
+  market VARCHAR(250) DEFAULT NULL
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+
 INSERT INTO airline_taxes (mac, raf, gst_economy, gst_premium_economy, gst_business, gst_first, reissue_tax_code, refund_tax_code, non_refundable_taxes, market) VALUES
 ('VS', 300, 5, 12, 12, 12, 'XP', NULL, "['E3']", "['India']"),
 ('MH', 300, 5, 12, 12, 12, 'OC', NULL, "['E3']", "['India']"),

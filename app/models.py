@@ -5,7 +5,7 @@ class AirlineTaxes(Base):
     __tablename__ = "airline_taxes"
 
     id=Column(Integer, primary_key=True, index=True)
-    mac=Column(String(50), unique=True)
+    mac=Column(String(50), unique=True,index=True)
     raf=Column(Float)
     gst_economy=Column(Float)
     gst_premium_economy=Column(Float)

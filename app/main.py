@@ -3,10 +3,10 @@ from contextlib import asynccontextmanager
 from app.kafka_producer import close_kafka_producer, init_kafka_producer
 from app.models import AirlineTaxes
 from .database import database,SessionLocal,get_db
-from fastapi import FastAPI,Depends
+from fastapi import FastAPI,Depends,HTTPException,status
 import pandas as pd
 from sqlalchemy.orm import Session
-
+import time
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,7 +29,20 @@ app= FastAPI(lifespan=lifespan)
 
 @app.get("/get/gst")
 async def get_gst(mac:str, db: Session = Depends(get_db)):
+    start_time = time.time()
+    
+    
     airline_tax = db.query(AirlineTaxes).filter(AirlineTaxes.mac == mac).first()
-
-    data = {"raf":airline_tax.raf,"gst_economy":airline_tax.gst_economy,"gst_premium_economy":airline_tax.gst_premium_economy, "gst_business":airline_tax.gst_business,"gst_first":airline_tax.gst_first}
-    return data
+    if airline_tax is not None:
+        data = {"raf":airline_tax.raf,"gst_economy":airline_tax.gst_economy,"gst_premium_economy":airline_tax.gst_premium_economy, "gst_business":airline_tax.gst_business,"gst_first":airline_tax.gst_first}
+        end_time = time.time()
+        execution_time = end_time - start_time
+        print('GST CALL: ',execution_time)
+        return data
+    end_time = time.time()
+    execution_time = end_time - start_time
+    print('GST CALL1: ',execution_time)
+    raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Invalid MAC",
+        )
