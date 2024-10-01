@@ -1,0 +1,12 @@
+pandas==2.2.2
+fastapi 
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy 
+sqlalchemy-utils 
+pymysql 
+databases 
+alembic
+aiomysql
+aiokafka

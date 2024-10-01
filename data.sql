@@ -1,0 +1,41 @@
+CREATE TABLE airline_taxes (
+  id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+  mac VARCHAR(50) DEFAULT NULL,
+  raf FLOAT DEFAULT NULL,
+  gst_economy FLOAT DEFAULT NULL,
+  gst_premium_economy FLOAT DEFAULT NULL,
+  gst_business FLOAT DEFAULT NULL,
+  gst_first FLOAT DEFAULT NULL,
+  reissue_tax_code VARCHAR(250) DEFAULT NULL,
+  refund_tax_code VARCHAR(250) DEFAULT NULL,
+  non_refundable_taxes VARCHAR(250) DEFAULT NULL,
+  market VARCHAR(250) DEFAULT NULL
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+
+
+INSERT INTO airline_taxes (mac, raf, gst_economy, gst_premium_economy, gst_business, gst_first, reissue_tax_code, refund_tax_code, non_refundable_taxes, market) VALUES
+('VS', 300, 5, 12, 12, 12, 'XP', NULL, "['E3']", "['India']"),
+('MH', 300, 5, 12, 12, 12, 'OC', NULL, "['E3']", "['India']"),
+('AA', 300, 5, 12, 12, 12, 'CP', NULL, "['E3']", "['India']"),
+('UA', 300, 5, 12, 12, 12, 'EMD', NULL, "['E3']", "['India']"),
+('BA', 300, 5, 12, 12, 12, 'Q LADDER', NULL, "['E3']", "['India']"),
+('JL', 0, NULL, 0, NULL, NULL, NULL, NULL, "['E3']", "['India']"),
+('TG', 0, 5, 12, 12, 12, 'XP', NULL, "['E3','YR']", "['India']"),
+('ET', 300, 5, 12, 12, 12, 'OA', NULL, "['E3']", "['India']"),
+('TK', 300, 5, 12, 12, 12, NULL, NULL, "['E3']", "['India']"),
+('KU', 300, 5, 12, 12, 12, 'AO', NULL, "['E3']", "['India']"),
+('DL', 300, 5, 12, 12, 12, 'Q LADDER', NULL, "['E3']", "['India']"),
+('KL', 300, 5, 12, 12, 12, NULL, NULL, "['E3']", "['India']"),
+('AF', 300, 5, 12, 12, 12, 'CP', NULL, "['E3']", "['India']"),
+('UK', 0, 5, 12, 12, 18, 'XP', NULL, "['E3']", "['India']"),
+('WY', 300, 5, 12, 12, 12, 'XP', NULL, "['E3']", "['India']"),
+('LH', 300, 5, 12, 12, 12, 'DU', NULL, "['E3']", "['India']"),
+('SQ', NULL, 5, 12, 12, 12, 'CP', NULL, "['E3','YR']", "['India']"),
+('GF', 300, 5, 12, 12, 12, 'OA', NULL, "['E3']", "['India']"),
+('UL', 0, 5, 12, 12, 12, 'EMD', NULL, "['E3']", "['India']"),
+('EY', 0, 5, 12, 12, 12, 'XP', NULL, "['E3']", "['India']"),
+('SV', 300, 5, 12, 12, 12, 'EMD', NULL, "['E3']", "['India']"),
+('QR', 300, 5, 12, 12, 12, 'XP', NULL, "['E3']", "['India']"),
+('AC', 300, 5, 12, 12, 12, 'CP', NULL, "['E3']", "['India']"),
+('EK', 0, 5, 12, 12, 12, 'OD', NULL, "['E3']", "['India']"),
+('AI', 0, 5, 12, 12, 12, 'OD', NULL, "['E3']", "['India']");
