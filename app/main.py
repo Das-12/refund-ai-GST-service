@@ -31,7 +31,6 @@ app= FastAPI(lifespan=lifespan)
 async def get_gst(mac:str, db: Session = Depends(get_db)):
     start_time = time.time()
     
-    
     airline_tax = db.query(AirlineTaxes).filter(AirlineTaxes.mac == mac).first()
     if airline_tax is not None:
         data = {"raf":airline_tax.raf,"gst_economy":airline_tax.gst_economy,"gst_premium_economy":airline_tax.gst_premium_economy, "gst_business":airline_tax.gst_business,"gst_first":airline_tax.gst_first}

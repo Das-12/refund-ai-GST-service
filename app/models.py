@@ -4,9 +4,9 @@ from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Table,Floa
 class AirlineTaxes(Base): 
     __tablename__ = "airline_taxes"
 
-    id=Column(Integer, primary_key=True, index=True)
-    mac=Column(String(50), unique=True,index=True)
-    raf=Column(Float)
+    id = Column(Integer, primary_key=True, index=True)
+    mac = Column(String(50), unique=True,index=True)
+    raf = Column(Float)
     gst_economy=Column(Float)
     gst_premium_economy=Column(Float)
     gst_business=Column(Float)
