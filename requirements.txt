@@ -10,3 +10,4 @@ databases
 alembic
 aiomysql
 aiokafka
+cryptography
