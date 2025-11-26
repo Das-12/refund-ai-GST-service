@@ -7,9 +7,9 @@ data:
   DB_USER: "gst_user"
   DB_PASSWORD: "Net*admin578"
   #DB_PASSWORD1: "KldkhhmS#392"
-  DB_HOST: "postgres.default.svc.cluster.local"
-  DB_NAME: "get_service"
-  DB_PORT: "5432"
+  DB_HOST: "mysql.default.svc.cluster.local"
+  DB_NAME: "gst_service"
+  DB_PORT: "3306"
 
   KAFKA_BROKER_URL: "kafka-broker-1.kafka.svc.cluster.local:9092"
   KAFKA_TOPIC: "gst_logging"
