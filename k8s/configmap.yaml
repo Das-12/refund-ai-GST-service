@@ -4,11 +4,11 @@ metadata:
   name: gst-service-env
   namespace: refundai
 data:
-  DB_USER: "gst_user"
+  DB_USER: "gst_service"
   DB_PASSWORD: "Net*admin578"
   #DB_PASSWORD1: "KldkhhmS#392"
   DB_HOST: "mysql.default.svc.cluster.local"
-  DB_NAME: "gst_service"
+  DB_NAME: "airline_service"
   DB_PORT: "3306"
 
   KAFKA_BROKER_URL: "kafka-broker-1.kafka.svc.cluster.local:9092"
